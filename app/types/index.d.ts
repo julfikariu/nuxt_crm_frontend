@@ -54,6 +54,17 @@ export interface Notification {
 
 export type Period = 'daily' | 'weekly' | 'monthly'
 
+export type ProjectStatus = 'active' | 'completed' | 'on_hold' | 'pending'
+
+export interface Project {
+  id: number
+  name: string
+  client: string
+  status: ProjectStatus
+  budget: string
+  deadline: string
+}
+
 export interface Range {
   start: Date
   end: Date

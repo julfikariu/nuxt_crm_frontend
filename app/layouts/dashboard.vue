@@ -18,6 +18,27 @@ const links = [[{
     open.value = false
   }
 }, {
+  label: 'Projects',
+  icon: 'i-lucide-briefcase',
+  to: '/dashboard/project',
+  onSelect: () => {
+    open.value = false
+  }
+}, {
+  label: 'Invoices',
+  icon: 'i-lucide-receipt',
+  to: '/dashboard/invoices',
+  onSelect: () => {
+    open.value = false
+  }
+}, {
+  label: 'Support Tickets',
+  icon: 'i-lucide-ticket',
+  to: '/dashboard/tickets',
+  onSelect: () => {
+    open.value = false
+  }
+}, {
   label: 'Inbox',
   icon: 'i-lucide-inbox',
   to: '/dashboard/inbox',
