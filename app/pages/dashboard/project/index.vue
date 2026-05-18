@@ -13,6 +13,7 @@ const UDropdownMenu = resolveComponent('UDropdownMenu')
 const UCheckbox = resolveComponent('UCheckbox')
 
 const toast = useToast()
+const router = useRouter()
 const table = useTemplateRef('table')
 
 const columnFilters = ref([{ id: 'name', value: '' }])
@@ -24,6 +25,13 @@ const { data, status } = await useFetch<Project[]>('/api/projects', { lazy: true
 function getRowItems(row: Row<Project>) {
   return [
     { type: 'label', label: 'Actions' },
+    {
+      label: 'View Project',
+      icon: 'i-lucide-eye',
+      onSelect() {
+        router.push(`/dashboard/project/${row.original.id}`)
+      }
+    },
     {
       label: 'Copy Project ID',
       icon: 'i-lucide-copy',
