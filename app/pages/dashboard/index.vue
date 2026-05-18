@@ -1,10 +1,21 @@
 <script setup lang="ts">
-definePageMeta({ layout: 'dashboard' })
 import { sub } from 'date-fns'
-import type { DropdownMenuItem } from '@nuxt/ui'
+import type { BreadcrumbItem, DropdownMenuItem } from '@nuxt/ui'
 import type { Period, Range } from '~/types'
 
+definePageMeta({ layout: 'dashboard' })
+
 const { isNotificationsSlideoverOpen } = useDashboard()
+
+const breadcrumbs = inject<Ref<BreadcrumbItem[]>>('breadcrumbs')
+onMounted(() => {
+  if (breadcrumbs) {
+    breadcrumbs.value = [
+      { label: 'Dashboard', to: '/dashboard' },
+      { label: 'Home' }
+    ]
+  }
+})
 
 const items = [[{
   label: 'New mail',
@@ -14,21 +25,22 @@ const items = [[{
   label: 'New customer',
   icon: 'i-lucide-user-plus',
   to: '/customers'
-}]] satisfies DropdownMenuItem[][]
+}]] satisfies DropdownMenuItem[][];
 
 const range = shallowRef<Range>({
   start: sub(new Date(), { days: 14 }),
   end: new Date()
 })
-const period = ref<Period>('daily')
+const period = ref<Period>('daily');
 </script>
 
 <template>
   <UDashboardPanel id="home">
     <template #header>
-      <UDashboardNavbar title="Home" :ui="{ right: 'gap-3' }">
-        <template #leading>
-          <UDashboardSidebarCollapse />
+      <UDashboardToolbar>
+        <template #left>
+          <HomeDateRangePicker v-model="range" />
+          <HomePeriodSelect v-model="period" :range="range" />
         </template>
 
         <template #right>
@@ -48,15 +60,6 @@ const period = ref<Period>('daily')
           <UDropdownMenu :items="items">
             <UButton icon="i-lucide-plus" size="md" class="rounded-full" />
           </UDropdownMenu>
-        </template>
-      </UDashboardNavbar>
-
-      <UDashboardToolbar>
-        <template #left>
-          <!-- NOTE: The `-ms-1` class is used to align with the `DashboardSidebarCollapse` button here. -->
-          <HomeDateRangePicker v-model="range" class="-ms-1" />
-
-          <HomePeriodSelect v-model="period" :range="range" />
         </template>
       </UDashboardToolbar>
     </template>

@@ -1,14 +1,17 @@
 <script setup lang="ts">
 import '~/assets/dashboard/css/main.css'
-import type { NavigationMenuItem } from '@nuxt/ui'
+import type { BreadcrumbItem, NavigationMenuItem } from '@nuxt/ui'
 
 const route = useRoute()
 const toast = useToast()
 
 const open = ref(false)
+const breadcrumbs = ref<BreadcrumbItem[]>([])
+
+provide('breadcrumbs', breadcrumbs)
 
 const links = [[{
-  label: 'Home',
+  label: 'Dashboard',
   icon: 'i-lucide-house',
   to: '/dashboard',
   onSelect: () => {
@@ -118,47 +121,20 @@ onMounted(async () => {
 <template>
   <UApp>
     <UDashboardGroup unit="rem">
-      <UDashboardSidebar
-        id="default"
+      <DashboardSidebar
         v-model:open="open"
-        collapsible
-        resizable
-        class="bg-elevated/25"
-        :ui="{ footer: 'lg:border-t lg:border-default' }"
-      >
-        <template #header="{ collapsed }">
-          <TeamsMenu :collapsed="collapsed" />
-        </template>
+        :links="links"
+      />
 
-        <template #default="{ collapsed }">
-          <UDashboardSearchButton :collapsed="collapsed" class="bg-transparent ring-default" />
+      <div class="flex-1 flex flex-col min-w-0">
+        <DashboardHeader />
 
-          <UNavigationMenu
-            :collapsed="collapsed"
-            :items="links[0]"
-            orientation="vertical"
-            tooltip
-            popover
-          />
-
-          <UNavigationMenu
-            :collapsed="collapsed"
-            :items="links[1]"
-            orientation="vertical"
-            tooltip
-            class="mt-auto"
-          />
-        </template>
-
-        <template #footer="{ collapsed }">
-          <UserMenu :collapsed="collapsed" />
-        </template>
-      </UDashboardSidebar>
+        <main class="flex-1 overflow-y-auto">
+          <slot />
+        </main>
+      </div>
 
       <UDashboardSearch :groups="groups" />
-
-      <slot />
-
       <NotificationsSlideover />
     </UDashboardGroup>
   </UApp>
