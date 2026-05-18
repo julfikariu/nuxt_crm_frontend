@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import '~/assets/dashboard/css/main.css'
 import type { NavigationMenuItem } from '@nuxt/ui'
 
 const route = useRoute()
