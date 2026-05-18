@@ -35,7 +35,7 @@
   font-style: normal;
 }
 
-@theme inline {
+@theme {
   /* --color-primary: #6b48ed; */
   --color-background: var(--background-100);
   --color-secondary-background: var(--background-200);
@@ -46,7 +46,6 @@
   --color-dark-600: #1a1f2b;
   --color-ash: #9e9ea7;
   --color-stock: #132144;
-  --color-c-gray: #6e6d7a;
   --color-colorBorder: #e7eaf3;
   --color-c-gray: #e2e2e2;
 
