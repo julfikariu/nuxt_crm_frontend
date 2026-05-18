@@ -5,20 +5,20 @@ import type { NavigationMenuItem } from '@nuxt/ui'
 const links = [[{
   label: 'General',
   icon: 'i-lucide-user',
-  to: '/dashboard/settings',
+  to: '/settings',
   exact: true
 }, {
   label: 'Members',
   icon: 'i-lucide-users',
-  to: '/dashboard/settings/members'
+  to: '/settings/members'
 }, {
   label: 'Notifications',
   icon: 'i-lucide-bell',
-  to: '/dashboard/settings/notifications'
+  to: '/settings/notifications'
 }, {
   label: 'Security',
   icon: 'i-lucide-shield',
-  to: '/dashboard/settings/security'
+  to: '/settings/security'
 }], [{
   label: 'Documentation',
   icon: 'i-lucide-book-open',
@@ -37,6 +37,7 @@ const links = [[{
       </UDashboardNavbar>
 
       <UDashboardToolbar>
+        <!-- NOTE: The `-mx-1` class is used to align with the `DashboardSidebarCollapse` button here. -->
         <UNavigationMenu :items="links" highlight class="-mx-1 flex-1" />
       </UDashboardToolbar>
     </template>

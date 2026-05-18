@@ -1,6 +1,5 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'dashboard' })
-
 import { sub } from 'date-fns'
 import type { DropdownMenuItem } from '@nuxt/ui'
 import type { Period, Range } from '~/types'
@@ -10,11 +9,11 @@ const { isNotificationsSlideoverOpen } = useDashboard()
 const items = [[{
   label: 'New mail',
   icon: 'i-lucide-send',
-  to: '/dashboard/inbox'
+  to: '/inbox'
 }, {
   label: 'New customer',
   icon: 'i-lucide-user-plus',
-  to: '/dashboard/customers'
+  to: '/customers'
 }]] satisfies DropdownMenuItem[][]
 
 const range = shallowRef<Range>({
