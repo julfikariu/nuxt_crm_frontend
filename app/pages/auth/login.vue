@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, reactive } from "vue";
-import Input from "~/components/client-dashboard/Input.vue";
+import Input from "~/components/ui/Input.vue";
 import { useAuthStore } from "~/stores/auth";
 import type { AuthResponse, ValidationErrors } from "~/types/auth";
 
